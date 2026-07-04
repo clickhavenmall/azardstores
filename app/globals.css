@@ -1,0 +1,172 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal-primary: #0DB4B9;
+  --teal-light: #14D1D6;
+  --teal-dark: #0A8C90;
+  --navy: #0A1A2F;
+  --navy-soft: #0F2540;
+  --navy-card: #132C4A;
+  --navy-border: #1E3A5C;
+  --bg-light: #F7F9FC;
+  --bg-card: #FFFFFF;
+  --border-light: #E5EAF1;
+  --text-dark: #0A1A2F;
+  --text-muted: #5B6B82;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-light); }
+::-webkit-scrollbar-thumb { background: var(--teal-primary); border-radius: 3px; }
+
+/* ─── Brands Marquee ─── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+.marquee-track {
+  display: flex;
+  align-items: center;
+  animation: marquee 35s linear infinite;
+  width: max-content;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+.brand-dot {
+  color: rgba(13, 180, 185, 0.4);
+  font-size: 0.55rem;
+}
+
+/* ─── Navbar ─── */
+.nav-link {
+  position: relative;
+  color: #B8C4D6;
+  transition: color 0.2s;
+}
+.nav-link:hover {
+  color: white;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--teal-primary);
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  background: var(--teal-primary);
+  color: white;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--teal-light);
+  box-shadow: 0 4px 20px rgba(13, 180, 185, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--teal-primary);
+  color: var(--teal-primary);
+  transition: all 0.2s ease;
+}
+.btn-outline:hover {
+  background: var(--teal-primary);
+  color: white;
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  transition: all 0.2s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: white;
+}
+
+/* ─── Cards ─── */
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(13, 180, 185, 0.15);
+  border-color: var(--teal-primary);
+}
+
+.category-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.category-card:hover {
+  border-color: var(--teal-primary);
+  box-shadow: 0 8px 20px rgba(13, 180, 185, 0.12);
+}
+
+.contact-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: block;
+}
+.contact-card:hover {
+  border-color: var(--teal-primary);
+  box-shadow: 0 8px 20px rgba(13, 180, 185, 0.12);
+}
+
+/* ─── Footer ─── */
+.footer-link {
+  color: #B8C4D6;
+  font-size: 0.875rem;
+  transition: color 0.2s;
+}
+.footer-link:hover {
+  color: var(--teal-light);
+}
+
